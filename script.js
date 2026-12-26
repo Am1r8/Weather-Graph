@@ -35,6 +35,10 @@ let myChart = new Chart(ctx, {
 });
 
 async function getData() {
+    if (typeof API_KEY === "undefined" || !API_KEY) {
+        alert("Add your Meteostat key to config.js first. The README says how.");
+        return;
+    }
     const city = document.getElementById('city').value;
     const startDate = document.getElementById('startDate').value;
     const endDate = document.getElementById('endDate').value;
@@ -48,7 +52,7 @@ async function getData() {
     });
     let promise = await fetch(url, {
         headers: {
-            "x-api-key": "FxWZY8XNuxHKzag6agG11XQAn0bfRrgR"
+            "x-api-key": API_KEY
         },
     });
     let data = await promise.json();
@@ -75,7 +79,7 @@ async function retrieveData(id, start, end) {
     });
     let promise = await fetch(url, {
         headers: {
-          "x-api-key": "FxWZY8XNuxHKzag6agG11XQAn0bfRrgR"
+          "x-api-key": API_KEY
         },
     });
     let data = await promise.json();
